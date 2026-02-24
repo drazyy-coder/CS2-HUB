@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Central completa de comandos para melhorar FPS, desempenho, viewmodel, mira e configurações do CS2. Otimize seu jogo agora!">
+    <meta name="keywords" content="CS2, Counter-Strike 2, comandos, FPS, desempenho, viewmodel, crosshair, cfg">
+    <meta property="og:title" content="CS2 Commands Pro - Central de Comandos CS2">
+    <meta property="og:description" content="Otimize seu CS2 com os melhores comandos de desempenho e configuração">
+    <meta property="og:type" content="website">
+    <title>CS2 Commands Pro - Otimize seu Desempenho</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #111118;
+            --bg-card: #1a1a2e;
+            --accent-primary: #00d4ff;
+            --accent-secondary: #00ff88;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888;
+            --border-color: #1a1a2e;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-primary);
+        }
+        
+        .search-container {
+            position: relative;
+        }
+        
+        #searchInput {
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            color: var(--text-primary);
+            width: 200px;
+            transition: var(--transition);
+        }
+        
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            width: 250px;
+        }
+        
+        .user-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--accent-primary);
+            color: var(--accent-primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--accent-primary);
+            color: #000;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #000;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .user-dropdown {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1rem;
+            display: none;
+            min-width: 150px;
+        }
+        
+        .user-dropdown.active {
+            display: block;
+        }
+        
+        .user-dropdown button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .user-dropdown button:hover {
+            color: var(--accent-primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%);
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: var(--text-secondary);
+        }
+        
+        .hero .btn {
+            font-size: 1.1rem;
+            padding: 1rem 2.5rem;
+        }
+        
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        /* Section */
+        .section {
+            margin-bottom: 4rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Command Grid */
+        .command-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .command-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .command-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+        
+        .command-card:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 5px 30px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+        
+        .command-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .command-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .command-code {
+            font-family: 'Courier New', monospace;
+            color: var(--accent-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex: 1;
+            word-break: break-all;
+        }
+        
+        .command-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            padding: 0.3rem;
+        }
+        
+        .icon-btn:hover {
+            color: var(--accent-primary);
+            transform: scale(1.2);
+        }
+        
+        .icon-btn.active {
+            color: var(--accent-secondary);
+        }
+        
+        .command-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Calculator */
+        .calculator {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .calc-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .input-group label {
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .input-group input {
+            padding: 0.8rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+        
+        .calc-result {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        
+        .calc-result h3 {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .edpi-value {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            font-weight: 700;
+        }
+        
+        .edpi-category {
+            color: var(--accent-secondary);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+        
+        .pro-comparison {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+        
+        .pro-comparison h4 {
+            margin-bottom: 1rem;
+            color: var(--accent-primary);
+        }
+        
+        .pro-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .pro-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+        }
+        
+        .pro-name {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .pro-edpi {
+            color: var(--accent-secondary);
+        }
+        
+        /* CFG Manager */
+        .cfg-manager {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+        }
+        
+        .cfg-form {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .cfg-form input {
+            flex: 1;
+            min-width: 200px;
+            padding: 0.8rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+        
+        .cfg-form input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        .cfg-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .cfg-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+        
+        .cfg-command {
+            font-family: 'Courier New', monospace;
+            color: var(--accent-primary);
+            flex: 1;
+        }
+        
+        .cfg-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            animation: modalSlide 0.3s ease-out;
+        }
+        
+        @keyframes modalSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--accent-primary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-btn:hover {
+            color: var(--accent-primary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+        
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-primary);
+            border-radius: var(--radius);
+            padding: 1rem 1.5rem;
+            box-shadow: 0 5px 30px rgba(0, 212, 255, 0.3);
+            z-index: 3000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        .toast.active {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .admin-btn {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: var(--transition);
+        }
+        
+        .admin-btn:hover {
+            opacity: 1;
+            color: var(--accent-primary);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        
+        .admin-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--accent-primary);
+        }
+        
+        .admin-form {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-bottom: 2rem;
+        }
+        
+        .admin-form select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+        
+        .command-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .command-item {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        
+        .command-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 15, 0.98);
+                flex-direction: column;
+                padding: 2rem;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .search-container {
+                width: 100%;
+                order: 3;
+            }
+            
+            #searchInput {
+                width: 100%;
+            }
+            
+            .command-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .calc-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .cfg-form {
+                flex-direction: column;
+            }
+            
+            .cfg-form input {
+                width: 100%;
+            }
+            
+            .toast {
+                left: 1rem;
+                right: 1rem;
+            }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ CS2 Commands Pro</div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" onclick="smoothScroll('#home')">Início</a></li>
+                <li><a href="#performance" onclick="smoothScroll('#performance')">Desempenho</a></li>
+                <li><a href="#viewmodel" onclick="smoothScroll('#viewmodel')">Viewmodel</a></li>
+                <li><a href="#crosshair" onclick="smoothScroll('#crosshair')">Mira</a></li>
+                <li><a href="#video" onclick="smoothScroll('#video')">Vídeo</a></li>
+                <li><a href="#audio" onclick="smoothScroll('#audio')">Áudio</a></li>
+                <li><a href="#advanced" onclick="smoothScroll('#advanced')">Avançado</a></li>
+                <li><a href="#edpi" onclick="smoothScroll('#edpi')">eDPI</a></li>
+                <li><a href="#cfg" onclick="smoothScroll('#cfg')">Minha CFG</a></li>
+                <li><a href="#favorites" onclick="smoothScroll('#favorites')">⭐ Favoritos</a></li>
+                <li class="search-container">
+                    <input type="text" id="searchInput" placeholder="🔍 Buscar comando..." oninput="searchCommands()">
+                </li>
+            </ul>
+            <div class="user-section" id="userSection">
+                <button class="btn btn-primary" onclick="openModal('login')">Login</button>
+                <button class="btn btn-secondary" onclick="openModal('register')">Cadastrar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>CS2 Commands Pro</h1>
+            <p>Otimize seu desempenho com os melhores comandos e configurações para Counter-Strike 2</p>
+            <button class="btn btn-primary" onclick="smoothScroll('#performance')">Começar 🚀</button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Performance Section -->
+        <section class="section" id="performance">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Desempenho / FPS</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('performance')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="performanceGrid"></div>
+        </section>
+
+        <!-- Viewmodel Section -->
+        <section class="section" id="viewmodel">
+            <div class="section-header">
+                <h2 class="section-title">🎯 Viewmodel</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('viewmodel')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="viewmodelGrid"></div>
+        </section>
+
+        <!-- Crosshair Section -->
+        <section class="section" id="crosshair">
+            <div class="section-header">
+                <h2 class="section-title">🎯 Mira (Crosshair)</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('crosshair')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="crosshairGrid"></div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="section" id="video">
+            <div class="section-header">
+                <h2 class="section-title">🎮 Configurações de Vídeo</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('video')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="videoGrid"></div>
+        </section>
+
+        <!-- Audio Section -->
+        <section class="section" id="audio">
+            <div class="section-header">
+                <h2 class="section-title">🔊 Áudio</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('audio')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="audioGrid"></div>
+        </section>
+
+        <!-- Advanced Section -->
+        <section class="section" id="advanced">
+            <div class="section-header">
+                <h2 class="section-title">🖥️ Comandos Avançados</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('advanced')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="advancedGrid"></div>
+        </section>
+
+        <!-- Favorites Section -->
+        <section class="section" id="favorites">
+            <div class="section-header">
+                <h2 class="section-title">⭐ Comandos Favoritos</h2>
+                <button class="btn btn-secondary" onclick="copyAllCommands('favorites')">Copiar Todos</button>
+            </div>
+            <div class="command-grid" id="favoritesGrid"></div>
+        </section>
+
+        <!-- eDPI Calculator -->
+        <section class="section" id="edpi">
+            <div class="section-header">
+                <h2 class="section-title">🧮 Calculadora de eDPI</h2>
+            </div>
+            <div class="calculator">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label>DPI do Mouse</label>
+                        <input type="number" id="dpiInput" placeholder="800" value="800" oninput="calculateEDPI()">
+                    </div>
+                    <div class="input-group">
+                        <label>Sensibilidade In-Game</label>
+                        <input type="number" step="0.01" id="sensInput" placeholder="1.0" value="1.0" oninput="calculateEDPI()">
+                    </div>
+                </div>
+                <div class="calc-result">
+                    <h3>Seu eDPI</h3>
+                    <div class="edpi-value" id="edpiValue">800</div>
+                    <div class="edpi-category" id="edpiCategory">Médio</div>
+                </div>
+                <div class="pro-comparison">
+                    <h4>📊 Comparação com Pros</h4>
+                    <div class="pro-list">
+                        <div class="pro-item">
+                            <span class="pro-name">s1mple</span>
+                            <span class="pro-edpi">1236 eDPI</span>
+                        </div>
+                        <div class="pro-item">
+                            <span class="pro-name">ZywOo</span>
+                            <span class="pro-edpi">880 eDPI</span>
+                        </div>
+                        <div class="pro-item">
+                            <span class="pro-name">NiKo</span>
+                            <span class="pro-edpi">1308 eDPI</span>
+                        </div>
+                        <div class="pro-item">
+                            <span class="pro-name">device</span>
+                            <span class="pro-edpi">640 eDPI</span>
+                        </div>
+                        <div class="pro-item">
+                            <span class="pro-name">m0NESY</span>
+                            <span class="pro-edpi">1000 eDPI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- My CFG Section -->
+        <section class="section" id="cfg">
+            <div class="section-header">
+                <h2 class="section-title">📁 Minha CFG</h2>
+                <button class="btn btn-primary" onclick="downloadCFG()">💾 Baixar .cfg</button>
+            </div>
+            <div class="cfg-manager">
+                <div class="cfg-form">
+                    <input type="text" id="cfgCommand" placeholder="Comando (ex: fps_max)" />
+                    <input type="text" id="cfgValue" placeholder="Valor (ex: 0)" />
+                    <button class="btn btn-primary" onclick="addCFGCommand()">Adicionar</button>
+                </div>
+                <div class="cfg-list" id="cfgList"></div>
+            </div>
+        </section>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <section class="section hidden" id="adminPanel">
+            <div class="admin-panel">
+                <div class="admin-header">
+                    <h2 class="section-title">⚙️ Painel do Desenvolvedor</h2>
+                    <button class="btn btn-secondary" onclick="closeAdminPanel()">Fechar</button>
+                </div>
+                
+                <div class="admin-form">
+                    <h3>Adicionar Novo Comando</h3>
+                    <select id="adminCategory">
+                        <option value="performance">Desempenho / FPS</option>
+                        <option value="viewmodel">Viewmodel</option>
+                        <option value="crosshair">Mira (Crosshair)</option>
+                        <option value="video">Configurações de Vídeo</option>
+                        <option value="audio">Áudio</option>
+                        <option value="advanced">Comandos Avançados</option>
+                    </select>
+                    <input type="text" id="adminCommand" placeholder="Comando (ex: fps_max)" style="width: 100%; margin-bottom: 1rem;">
+                    <input type="text" id="adminValue" placeholder="Valor (ex: 0)" style="width: 100%; margin-bottom: 1rem;">
+                    <input type="text" id="adminDesc" placeholder="Descrição" style="width: 100%; margin-bottom: 1rem;">
+                    <button class="btn btn-primary" onclick="addAdminCommand()">Adicionar Comando</button>
+                </div>
+                
+                <div class="command-list" id="adminCommandList"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 CS2 Commands Pro. Todos os direitos reservados.</p>
+            <p>Otimize seu CS2 e domine o jogo! 🎮</p>
+        </div>
+        <button class="admin-btn" onclick="openAdminPanel()">⚙️</button>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="close-btn" onclick="closeModal('login')">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Cadastrar</h2>
+                <button class="close-btn" onclick="closeModal('register')">&times;</button>
+            </div>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Nome de Usuário</label>
+                    <input type="text" id="registerUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div class="modal" id="adminPasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Acesso Admin</h2>
+                <button class="close-btn" onclick="closeModal('adminPassword')">&times;</button>
+            </div>
+            <form onsubmit="handleAdminPassword(event)">
+                <div class="form-group">
+                    <label>Senha do Painel</label>
+                    <input type="password" id="adminPasswordInput" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Acessar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Commands Data
+        let commands = {
+            performance: [
+                { cmd: 'fps_max', value: '0', desc: 'Remove limite de FPS' },
+                { cmd: 'cl_showfps', value: '1', desc: 'Mostra FPS na tela' },
+                { cmd: 'net_graph', value: '1', desc: 'Mostra informações de rede' },
+                { cmd: 'r_drawparticles', value: '0', desc: 'Desativa partículas' },
+                { cmd: 'mat_queue_mode', value: '2', desc: 'Melhora uso de CPU' },
+                { cmd: 'cl_forcepreload', value: '1', desc: 'Pré-carrega assets' },
+                { cmd: 'r_dynamic', value: '0', desc: 'Desativa iluminação dinâmica' },
+                { cmd: 'sv_forcepreload', value: '1', desc: 'Força pré-carregamento' },
+                { cmd: 'fps_max_ui', value: '60', desc: 'Limita FPS nos menus' },
+                { cmd: 'cl_disable_ragdolls', value: '1', desc: 'Desativa ragdolls' }
+            ],
+            viewmodel: [
+                { cmd: 'viewmodel_fov', value: '68', desc: 'Campo de visão do modelo' },
+                { cmd: 'viewmodel_offset_x', value: '2.5', desc: 'Posição X' },
+                { cmd: 'viewmodel_offset_y', value: '0', desc: 'Posição Y' },
+                { cmd: 'viewmodel_offset_z', value: '-1.5', desc: 'Posição Z' },
+                { cmd: 'cl_bob_lower_amt', value: '5', desc: 'Reduz balanço ao andar' },
+                { cmd: 'cl_bobamt_lat', value: '0.1', desc: 'Balanço lateral mínimo' },
+                { cmd: 'cl_bobamt_vert', value: '0.1', desc: 'Balanço vertical mínimo' },
+                { cmd: 'cl_bobcycle', value: '0.98', desc: 'Ciclo do balanço' }
+            ],
+            crosshair: [
+                { cmd: 'cl_crosshair_drawoutline', value: '1', desc: 'Contorno na mira' },
+                { cmd: 'cl_crosshair_outlinethickness', value: '1', desc: 'Espessura do contorno' },
+                { cmd: 'cl_crosshaircolor', value: '4', desc: 'Cor da mira (4=verde)' },
+                { cmd: 'cl_crosshairgap', value: '-3', desc: 'Espaço da mira' },
+                { cmd: 'cl_crosshairsize', value: '2', desc: 'Tamanho da mira' },
+                { cmd: 'cl_crosshairstyle', value: '4', desc: 'Estilo da mira' },
+                { cmd: 'cl_crosshairthickness', value: '0.5', desc: 'Espessura da mira' },
+                { cmd: 'cl_crosshairdot', value: '0', desc: 'Remove ponto central' },
+                { cmd: 'cl_crosshairalpha', value: '255', desc: 'Opacidade total' }
+            ],
+            video: [
+                { cmd: 'mat_antialias', value: '0', desc: 'Desativa anti-aliasing' },
+                { cmd: 'mat_forceaniso', value: '1', desc: 'Filtragem anisotrópica mínima' },
+                { cmd: 'mat_picmip', value: '2', desc: 'Reduz qualidade de texturas' },
+                { cmd: 'r_shadows', value: '0', desc: 'Desativa sombras' },
+                { cmd: 'mat_monitorgamma', value: '1.6', desc: 'Ajusta gama do monitor' }
+            ],
+            audio: [
+                { cmd: 'volume', value: '0.5', desc: 'Volume geral' },
+                { cmd: 'snd_musicvolume', value: '0', desc: 'Desativa música' },
+                { cmd: 'snd_deathcamera_volume', value: '0', desc: 'Volume câmera de morte' },
+                { cmd: 'snd_roundend_volume', value: '0.3', desc: 'Volume fim de round' },
+                { cmd: 'snd_roundstart_volume', value: '0.3', desc: 'Volume início de round' },
+                { cmd: 'voice_scale', value: '0.6', desc: 'Volume de voz' },
+                { cmd: 'snd_mixahead', value: '0.05', desc: 'Reduz latência de áudio' }
+            ],
+            advanced: [
+                { cmd: 'cl_interp', value: '0', desc: 'Interpolação mínima' },
+                { cmd: 'cl_interp_ratio', value: '1', desc: 'Ratio de interpolação' },
+                { cmd: 'rate', value: '786432', desc: 'Taxa de transferência máxima' },
+                { cmd: 'cl_cmdrate', value: '128', desc: 'Taxa de comandos' },
+                { cmd: 'cl_updaterate', value: '128', desc: 'Taxa de atualização' },
+                { cmd: 'mm_dedicated_search_maxping', value: '80', desc: 'Ping máximo matchmaking' },
+                { cmd: 'cl_radar_scale', value: '0.3', desc: 'Escala do radar' },
+                { cmd: 'cl_radar_always_centered', value: '0', desc: 'Radar não centralizado' },
+                { cmd: 'bind mwheeldown', value: '+jump', desc: 'Pulo no scroll down' },
+                { cmd: 'bind space', value: '+jump', desc: 'Pulo no espaço' }
+            ]
+        };
+
+        // Load commands from localStorage if admin modified them
+        function loadCommands() {
+            const savedCommands = localStorage.getItem('cs2_commands');
+            if (savedCommands) {
+                commands = JSON.parse(savedCommands);
+            }
+        }
+
+        // Save commands to localStorage
+        function saveCommands() {
+            localStorage.setItem('cs2_commands', JSON.stringify(commands));
+        }
+
+        // Initialize
+        loadCommands();
+        renderAllCommands();
+        calculateEDPI();
+        loadCFGCommands();
+        checkUserSession();
+
+        // Render commands
+        function renderAllCommands() {
+            Object.keys(commands).forEach(category => {
+                renderCommands(category);
+            });
+            renderFavorites();
+        }
+
+        function renderCommands(category) {
+            const grid = document.getElementById(`${category}Grid`);
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            commands[category].forEach((command, index) => {
+                const card = createCommandCard(command, category, index);
+                grid.appendChild(card);
+            });
+        }
+
+        function createCommandCard(command, category, index) {
+            const card = document.createElement('div');
+            card.className = 'command-card';
+            card.dataset.category = category;
+            card.dataset.index = index;
+            
+            const fullCommand = command.value ? `${command.cmd} ${command.value}` : command.cmd;
+            const isFavorite = checkIfFavorite(fullCommand);
+            
+            card.innerHTML = `
+                <div class="command-header">
+                    <div class="command-code">${fullCommand}</div>
+                    <div class="command-actions">
+                        <button class="icon-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite('${fullCommand}', this)" title="Favoritar">⭐</button>
+                        <button class="icon-btn" onclick="copyCommand('${fullCommand}')" title="Copiar">📋</button>
+                    </div>
+                </div>
+                <div class="command-desc">${command.desc}</div>
+            `;
+            
+            return card;
+        }
+
+        // Copy command
+        function copyCommand(command) {
+            navigator.clipboard.writeText(command);
+            showToast('Comando copiado! 📋');
+        }
+
+        // Copy all commands in a category
+        function copyAllCommands(category) {
+            let allCommands = '';
+            
+            if (category === 'favorites') {
+                const favorites = getFavorites();
+                allCommands = favorites.join('\n');
+            } else {
+                commands[category].forEach(cmd => {
+                    const fullCommand = cmd.value ? `${cmd.cmd} ${cmd.value}` : cmd.cmd;
+                    allCommands += fullCommand + '\n';
+                });
+            }
+            
+            navigator.clipboard.writeText(allCommands);
+            showToast(`Todos os comandos de ${category} copiados! 📋`);
+        }
+
+        // Favorites
+        function getFavorites() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) return [];
+            
+            const favKey = `cs2_favorites_${currentUser.email}`;
+            const favorites = localStorage.getItem(favKey);
+            return favorites ? JSON.parse(favorites) : [];
+        }
+
+        function saveFavorites(favorites) {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                showToast('Faça login para salvar favoritos! ⚠️');
+                return false;
+            }
+            
+            const favKey = `cs2_favorites_${currentUser.email}`;
+            localStorage.setItem(favKey, JSON.stringify(favorites));
+            return true;
+        }
+
+        function checkIfFavorite(command) {
+            const favorites = getFavorites();
+            return favorites.includes(command);
+        }
+
+        function toggleFavorite(command, button) {
+            let favorites = getFavorites();
+            
+            if (favorites.includes(command)) {
+                favorites = favorites.filter(fav => fav !== command);
+                button.classList.remove('active');
+                showToast('Removido dos favoritos! ⭐');
+            } else {
+                favorites.push(command);
+                button.classList.add('active');
+                showToast('Adicionado aos favoritos! ⭐');
+            }
+            
+            if (saveFavorites(favorites)) {
+                renderFavorites();
+            }
+        }
+
+        function renderFavorites() {
+            const grid = document.getElementById('favoritesGrid');
+            const favorites = getFavorites();
+            
+            grid.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                grid.innerHTML = '<p style="color: var(--text-secondary); text-align: center; grid-column: 1/-1;">Nenhum favorito ainda. Clique na estrela ⭐ nos comandos para adicioná-los aqui!</p>';
+                return;
+            }
+            
+            favorites.forEach(command => {
+                const card = document.createElement('div');
+                card.className = 'command-card';
+                
+                card.innerHTML = `
+                    <div class="command-header">
+                        <div class="command-code">${command}</div>
+                        <div class="command-actions">
+                            <button class="icon-btn active" onclick="toggleFavorite('${command}', this)" title="Remover dos favoritos">⭐</button>
+                            <button class="icon-btn" onclick="copyCommand('${command}')" title="Copiar">📋</button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Search
+        function searchCommands() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            
+            document.querySelectorAll('.command-card').forEach(card => {
+                const commandText = card.querySelector('.command-code').textContent.toLowerCase();
+                const descText = card.querySelector('.command-desc').textContent.toLowerCase();
+                
+                if (commandText.includes(query) || descText.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // eDPI Calculator
+        function calculateEDPI() {
+            const dpi = parseFloat(document.getElementById('dpiInput').value) || 0;
+            const sens = parseFloat(document.getElementById('sensInput').value) || 0;
+            const edpi = dpi * sens;
+            
+            document.getElementById('edpiValue').textContent = edpi.toFixed(0);
+            
+            let category = '';
+            if (edpi < 500) {
+                category = 'Baixo - Controle máximo';
+            } else if (edpi <= 1000) {
+                category = 'Médio - Balanceado';
+            } else {
+                category = 'Alto - Movimentos rápidos';
+            }
+            
+            document.getElementById('edpiCategory').textContent = category;
+        }
+
+        // CFG Manager
+        function loadCFGCommands() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) return;
+            
+            const cfgKey = `cs2_cfg_${currentUser.email}`;
+            const savedCfg = localStorage.getItem(cfgKey);
+            const cfgCommands = savedCfg ? JSON.parse(savedCfg) : [];
+            
+            renderCFGList(cfgCommands);
+        }
+
+        function saveCFGCommands(cfgCommands) {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                showToast('Faça login para salvar sua CFG! ⚠️');
+                return false;
+            }
+            
+            const cfgKey = `cs2_cfg_${currentUser.email}`;
+            localStorage.setItem(cfgKey, JSON.stringify(cfgCommands));
+            return true;
+        }
+
+        function getCFGCommands() {
+            const currentUser = getCurrentUser();
+            if (!currentUser) return [];
+            
+            const cfgKey = `cs2_cfg_${currentUser.email}`;
+            const savedCfg = localStorage.getItem(cfgKey);
+            return savedCfg ? JSON.parse(savedCfg) : [];
+        }
+
+        function addCFGCommand() {
+            const cmdInput = document.getElementById('cfgCommand');
+            const valueInput = document.getElementById('cfgValue');
+            
+            const cmd = cmdInput.value.trim();
+            const value = valueInput.value.trim();
+            
+            if (!cmd) {
+                showToast('Digite um comando! ⚠️');
+                return;
+            }
+            
+            const cfgCommands = getCFGCommands();
+            cfgCommands.push({ cmd, value });
+            
+            if (saveCFGCommands(cfgCommands)) {
+                renderCFGList(cfgCommands);
+                cmdInput.value = '';
+                valueInput.value = '';
+                showToast('Comando adicionado à sua CFG! ✅');
+            }
+        }
+
+        function removeCFGCommand(index) {
+            const cfgCommands = getCFGCommands();
+            cfgCommands.splice(index, 1);
+            
+            if (saveCFGCommands(cfgCommands)) {
+                renderCFGList(cfgCommands);
+                showToast('Comando removido! 🗑️');
+            }
+        }
+
+        function editCFGCommand(index) {
+            const cfgCommands = getCFGCommands();
+            const command = cfgCommands[index];
+            
+            document.getElementById('cfgCommand').value = command.cmd;
+            document.getElementById('cfgValue').value = command.value;
+            
+            removeCFGCommand(index);
+        }
+
+        function renderCFGList(cfgCommands) {
+            const list = document.getElementById('cfgList');
+            list.innerHTML = '';
+            
+            if (cfgCommands.length === 0) {
+                list.innerHTML = '<p style="color: var(--text-secondary); text-align: center;">Nenhum comando adicionado ainda. Adicione comandos personalizados acima!</p>';
+                return;
+            }
+            
+            cfgCommands.forEach((command, index) => {
+                const item = document.createElement('div');
+                item.className = 'cfg-item';
+                
+                const fullCommand = command.value ? `${command.cmd} ${command.value}` : command.cmd;
+                
+                item.innerHTML = `
+                    <div class="cfg-command">${fullCommand}</div>
+                    <div class="cfg-actions">
+                        <button class="icon-btn" onclick="editCFGCommand(${index})" title="Editar">✏️</button>
+                        <button class="icon-btn" onclick="removeCFGCommand(${index})" title="Remover">🗑️</button>
+                        <button class="icon-btn" onclick="copyCommand('${fullCommand}')" title="Copiar">📋</button>
+                    </div>
+                `;
+                
+                list.appendChild(item);
+            });
+        }
+
+        function downloadCFG() {
+            const cfgCommands = getCFGCommands();
+            
+            if (cfgCommands.length === 0) {
+                showToast('Adicione comandos antes de baixar! ⚠️');
+                return;
+            }
+            
+            let cfgContent = '// CS2 Commands Pro - Custom Config\n';
+            cfgContent += '// Generated by CS2 Commands Pro\n\n';
+            
+            cfgCommands.forEach(command => {
+                const fullCommand = command.value ? `${command.cmd} ${command.value}` : command.cmd;
+                cfgContent += fullCommand + '\n';
+            });
+            
+            const blob = new Blob([cfgContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'cs2_custom.cfg';
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showToast('CFG baixado com sucesso! 💾');
+        }
+
+        // User System
+        function getCurrentUser() {
+            const user = localStorage.getItem('cs2_current_user');
+            return user ? JSON.parse(user) : null;
+        }
+
+        function checkUserSession() {
+            const user = getCurrentUser();
+            const userSection = document.getElementById('userSection');
+            
+            if (user) {
+                const initial = user.username.charAt(0).toUpperCase();
+                userSection.innerHTML = `
+                    <div class="user-avatar" onclick="toggleUserDropdown()">
+                        ${initial}
+                        <div class="user-dropdown" id="userDropdown">
+                            <button onclick="logout()">Sair</button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleUserDropdown() {
+            const dropdown = document.getElementById('userDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('cs2_users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showToast('Email já cadastrado! ⚠️');
+                return;
+            }
+            
+            users.push({ username, email, password });
+            localStorage.setItem('cs2_users', JSON.stringify(users));
+            
+            showToast('Cadastro realizado! Faça login para continuar. ✅');
+            closeModal('register');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const users = JSON.parse(localStorage.getItem('cs2_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (!user) {
+                showToast('Email ou senha incorretos! ⚠️');
+                return;
+            }
+            
+            localStorage.setItem('cs2_current_user', JSON.stringify(user));
+            showToast(`Bem-vindo, ${user.username}! 🎮`);
+            closeModal('login');
+            checkUserSession();
+            loadCFGCommands();
+            renderFavorites();
+        }
+
+        function logout() {
+            localStorage.removeItem('cs2_current_user');
+            location.reload();
+        }
+
+        // Admin Panel
+        function openAdminPanel() {
+            openModal('adminPassword');
+        }
+
+        function handleAdminPassword(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('adminPasswordInput').value;
+            
+            if (password === 'cs2admin2024') {
+                closeModal('adminPassword');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                smoothScroll('#adminPanel');
+                renderAdminCommandList();
+                showToast('Acesso ao painel concedido! ⚙️');
+            } else if (password === 'cs2devmode') {
+                closeModal('adminPassword');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                smoothScroll('#adminPanel');
+                renderAdminCommandList();
+                showToast('Acesso avançado ao painel concedido! 🔧');
+            } else {
+                showToast('Senha incorreta! ⚠️');
+            }
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminPanel').classList.add('hidden');
+            smoothScroll('#home');
+        }
+
+        function addAdminCommand() {
+            const category = document.getElementById('adminCategory').value;
+            const cmd = document.getElementById('adminCommand').value.trim();
+            const value = document.getElementById('adminValue').value.trim();
+            const desc = document.getElementById('adminDesc').value.trim();
+            
+            if (!cmd || !desc) {
+                showToast('Preencha comando e descrição! ⚠️');
+                return;
+            }
+            
+            commands[category].push({ cmd, value, desc });
+            saveCommands();
+            renderCommands(category);
+            renderAdminCommandList();
+            
+            document.getElementById('adminCommand').value = '';
+            document.getElementById('adminValue').value = '';
+            document.getElementById('adminDesc').value = '';
+            
+            showToast('Comando adicionado! ✅');
+        }
+
+        function deleteAdminCommand(category, index) {
+            if (confirm('Deseja realmente excluir este comando?')) {
+                commands[category].splice(index, 1);
+                saveCommands();
+                renderCommands(category);
+                renderAdminCommandList();
+                showToast('Comando excluído! 🗑️');
+            }
+        }
+
+        function renderAdminCommandList() {
+            const list = document.getElementById('adminCommandList');
+            list.innerHTML = '';
+            
+            Object.keys(commands).forEach(category => {
+                const categorySection = document.createElement('div');
+                categorySection.innerHTML = `<h3 style="color: var(--accent-primary); margin: 1rem 0;">${getCategoryName(category)}</h3>`;
+                list.appendChild(categorySection);
+                
+                commands[category].forEach((command, index) => {
+                    const item = document.createElement('div');
+                    item.className = 'command-item';
+                    
+                    const fullCommand = command.value ? `${command.cmd} ${command.value}` : command.cmd;
+                    
+                    item.innerHTML = `
+                        <div class="command-item-header">
+                            <span style="color: var(--accent-primary); font-weight: 600;">${fullCommand}</span>
+                            <button class="icon-btn" onclick="deleteAdminCommand('${category}', ${index})" title="Excluir">🗑️</button>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">${command.desc}</p>
+                    `;
+                    
+                    list.appendChild(item);
+                });
+            });
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                performance: '🔥 Desempenho / FPS',
+                viewmodel: '🎯 Viewmodel',
+                crosshair: '🎯 Mira (Crosshair)',
+                video: '🎮 Configurações de Vídeo',
+                audio: '🔊 Áudio',
+                advanced: '🖥️ Comandos Avançados'
+            };
+            return names[category] || category;
+        }
+
+        // Modals
+        function openModal(type) {
+            const modalId = type === 'login' ? 'loginModal' : 
+                           type === 'register' ? 'registerModal' : 
+                           'adminPasswordModal';
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(type) {
+            const modalId = type === 'login' ? 'loginModal' : 
+                           type === 'register' ? 'registerModal' : 
+                           'adminPasswordModal';
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+
+        // Smooth Scroll
+        function smoothScroll(target) {
+            const element = document.querySelector(target);
+            if (element) {
+                const offset = 80;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+                
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+            
+            // Close mobile menu
+            document.getElementById('navLinks').classList.remove('active');
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
